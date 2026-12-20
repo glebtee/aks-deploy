@@ -21,3 +21,6 @@ jobs:
 
       - name: Output IP Address
         run: curl -4 ifconfig.io
+
+      - name: Output OS Version
+        run: lsb-release -a
