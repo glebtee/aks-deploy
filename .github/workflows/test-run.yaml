@@ -1,0 +1,23 @@
+name: Inspect ARC runner IP
+
+on:
+  workflow_dispatch:
+    inputs:
+      runner_label:
+        description: ARC runner scale-set name or registered runner label
+        type: string
+        required: true
+        default: github-arc-runner-set
+
+permissions:
+  contents: read
+
+jobs:
+  runner:
+    runs-on: ${{ inputs.runner_label }}
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v3
+
+      - name: Output IP Address
+        run: curl -4 ifconfig.io
